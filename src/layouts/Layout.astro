@@ -1,0 +1,67 @@
+---
+import { withBase, absoluteUrl, pagePath } from '../lib/urls';
+import Logo from '../components/Logo.astro';
+import '../styles/global.css';
+interface Props { title: string; description: string; noindex?: boolean; }
+const {title,description,noindex=false}=Astro.props;
+const canonical=absoluteUrl(pagePath(Astro.url.pathname),Astro.site);
+const root=absoluteUrl("/",Astro.site);
+const current=pagePath(Astro.url.pathname);
+const org={
+ '@context':'https://schema.org','@type':'Organization','@id':new URL('#organization', root).href,
+ name:'Siplify Vending LLC',alternateName:'Siplify Vending',url:root,email:'siplify.vending@gmail.com',
+ description:'Northern New Jersey beverage vending services specializing in Japanese-inspired hot and cold drink machines for permanent indoor placements.',
+ areaServed:[{'@type':'City',name:'Fort Lee, New Jersey'}, {'@type':'AdministrativeArea',name:'Bergen County, New Jersey'}, {'@type':'AdministrativeArea',name:'Hudson County, New Jersey'}, {'@type':'AdministrativeArea',name:'Northern New Jersey'}],
+ contactPoint:{'@type':'ContactPoint',contactType:'business inquiries',email:'siplify.vending@gmail.com',availableLanguage:'English'},
+ logo:absoluteUrl('/favicon.svg',Astro.site)
+};
+const service={'@context':'https://schema.org','@type':'Service',name:'Hot and cold beverage vending machine placement',serviceType:'Beverage vending services',provider:{'@id':org['@id']},areaServed:org.areaServed,url:absoluteUrl('/services/',Astro.site)};
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={canonical}/>
+  <meta name="robots" content={noindex?'noindex,follow':'index,follow,max-image-preview:large'}/>
+  <meta name="theme-color" content="#f7f5ef"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Siplify Vending"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:image" content={absoluteUrl('/images/siplify-machines.png',Astro.site)}/>
+  <meta property="og:image:alt" content="Siplify brand concept with ivory and forest green hot and cold beverage machines"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={absoluteUrl('/images/siplify-machines.png',Astro.site)}/>
+  <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')}/>
+  <script type="application/ld+json" set:html={JSON.stringify(org)} is:inline></script>
+  {current==='/services/' && <script type="application/ld+json" set:html={JSON.stringify(service)} is:inline></script>}
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <Logo/>
+      <nav aria-label="Main navigation">
+        <a href={withBase('/')} aria-current={current==='/'?'page':undefined}>Home</a>
+        <a href={withBase('/services/')} aria-current={current==='/services/'?'page':undefined}>Services</a>
+        <a class="nav-cta" href={withBase('/contact/')} aria-current={current==='/contact/'?'page':undefined}>Get in touch</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1"><slot/></main>
+  <footer>
+    <div class="wrap footer-grid">
+      <div><Logo/><p class="footer-note">Refreshment, simplified.<br/>Based in Fort Lee, New Jersey.</p></div>
+      <div class="footer-links"><h2>Explore</h2><a href={withBase('/services/')}>Our services</a><a href={withBase('/contact/')}>Request a machine</a><a href={withBase('/accessibility/')}>Accessibility</a><a href={withBase('/privacy/')}>Privacy</a></div>
+      <div class="footer-contact"><h2>Let's connect</h2><a href="mailto:siplify.vending@gmail.com">siplify.vending@gmail.com</a><p>Serving Northern New Jersey.</p></div>
+    </div>
+    <div class="wrap footer-bottom"><small>© {new Date().getFullYear()} Siplify Vending LLC.</small></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+---
+import { withBase, absoluteUrl, pagePath } from '../lib/urls';
+import Layout from '../layouts/Layout.astro';
+const next=absoluteUrl('/thanks/',Astro.site);
+---
+<Layout title="Request a Beverage Vending Machine | Siplify Vending NJ" description="Contact Siplify Vending LLC to discuss permanent hot or cold drink vending machine placement in Fort Lee and Northern New Jersey.">
+  <section class="wrap contact-section">
+    <div class="contact-copy"><p class="eyebrow">Get in touch</p><h1>Let's make your<br/><span class="accent">breaks better.</span></h1><p class="lede">Interested in bringing Siplify to your property? Tell us about your space. We welcome inquiries from property managers, facility teams and business owners.</p>
+      <div class="contact-info"><h2>Email us directly</h2><a href="mailto:siplify.vending@gmail.com">siplify.vending@gmail.com</a><p>Fort Lee, New Jersey<br/>Serving Northern New Jersey</p><p>If the form is difficult to use, please email us instead.</p></div>
+    </div>
+    <form class="contact-form" method="post" action="https://formsubmit.co/siplify.vending@gmail.com">
+      <h2>Request a placement</h2><p class="form-hint">Fields marked with * are required.</p>
+      <input type="hidden" name="_subject" value="New Siplify vending placement inquiry"/>
+      <input type="hidden" name="_template" value="table"/>
+      <input type="hidden" name="_next" value={next}/>
+      <div class="honeypot" hidden aria-hidden="true"><label for="honey">Leave blank</label><input id="honey" name="_honey" tabindex="-1" autocomplete="off"/></div>
+      <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required maxlength="100"/></div>
+      <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"/></div>
+      <div class="field"><label for="company">Company or property name *</label><input id="company" name="company" autocomplete="organization" required maxlength="150"/></div>
+      <div class="field"><label for="town">Property town or ZIP code *</label><input id="town" name="location" autocomplete="address-level2" required maxlength="100"/></div>
+      <div class="field"><label for="kind">Location type</label><select id="kind" name="location_type"><option value="">Choose a location type</option><option>Warehouse or distribution center</option><option>Manufacturing facility</option><option>Office or workplace</option><option>Apartment community</option><option>Healthcare facility</option><option>Gym or fitness center</option><option>Commercial property</option><option>Other</option></select></div>
+      <fieldset><legend>Interested in</legend><div class="check-group"><label><input type="checkbox" name="hot" value="Yes"/> Hot drinks</label><label><input type="checkbox" name="cold" value="Yes"/> Cold drinks</label><label><input type="checkbox" name="both" value="Yes"/> Both / unsure</label></div></fieldset>
+      <div class="field"><label for="message">Tell us about your space *</label><textarea id="message" name="message" required maxlength="3000" rows="5" aria-describedby="message-hint"></textarea><small id="message-hint">For example, daily foot traffic, available space and beverage preferences. Please don't include sensitive information.</small></div>
+      <p class="form-hint">Submitting sends your details through FormSubmit to our email inbox. See our <a href={withBase('/privacy/')}>privacy notice</a>.</p>
+      <button class="button" type="submit">Send inquiry</button>
+      <p class="form-hint">You may be asked to complete a spam-prevention check. Alternatively, <a href="mailto:siplify.vending@gmail.com">email us directly</a>.</p>
+    </form>
+  </section>
+</Layout>

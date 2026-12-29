@@ -1,0 +1,5 @@
+---
+import { withBase, absoluteUrl, pagePath } from '../lib/urls';
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Inquiry received | Siplify Vending" description="Thank you for contacting Siplify Vending." noindex={true}><section class="wrap page-intro"><h1>Thanks for reaching out.</h1><p class="lede">If you completed the form successfully, your inquiry has been submitted. We look forward to discussing your location.</p><p>If you don't receive a response, email <a href="mailto:siplify.vending@gmail.com">siplify.vending@gmail.com</a>.</p><a class="button" href={withBase('/')}>Back to home</a></section></Layout>

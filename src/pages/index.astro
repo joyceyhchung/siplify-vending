@@ -1,0 +1,31 @@
+---
+import { withBase, absoluteUrl, pagePath } from '../lib/urls';
+import Layout from '../layouts/Layout.astro';
+import MachinePhoto from '../components/MachinePhoto.astro';
+---
+<Layout title="Siplify Vending | Hot & Cold Beverage Machines in Northern NJ" description="Japanese-inspired hot and cold beverage vending for offices, warehouses, apartments and commercial properties near Fort Lee, Northern New Jersey.">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Northern New Jersey beverage vending</p>
+      <h1>Good drinks.<br/>Better <span class="accent">breaks.</span></h1>
+      <p class="lede">Japanese-inspired hot and cold beverage vending for the places we work, live and spend our time.</p>
+      <div class="actions"><a class="button" href={withBase('/contact/')}>Request a machine</a><a class="text-link" href={withBase('/services/')}>Explore our services</a></div>
+      <div class="hero-features"><span><span class="hot-dot"></span> Hot drinks</span><span><span class="cold-dot"></span> Cold drinks</span><span>Cashless convenience</span></div>
+    </div>
+    <MachinePhoto/>
+  </section>
+  <section class="band"><div class="wrap split">
+    <div><p class="eyebrow">Refreshment, simplified.</p><h2>A better way to take a break.</h2></div>
+    <div><p>We're building a beverage-first vending experience: thoughtful drink selections, streamlined equipment, and a simple service relationship for property owners.</p><p>From a warm morning coffee to a refreshing afternoon iced tea, Siplify brings convenience closer to your day.</p></div>
+  </div></section>
+  <section class="wrap section">
+    <div class="section-heading"><h2>Find the right fit for your space.</h2><a class="text-link" href={withBase('/services/')}>See all services</a></div>
+    <div class="service-grid">
+      <article class="service-card hot"><span class="mini-icon" aria-hidden="true">☕</span><h3>Hot beverage vending</h3><p>Warm coffee, tea and other comforting drinks, with options tailored to the people using your space.</p></article>
+      <article class="service-card cold"><span class="mini-icon" aria-hidden="true">❄</span><h3>Cold beverage vending</h3><p>Chilled coffees, teas, juices and refreshing drinks, with a carefully selected mix.</p></article>
+      <article class="service-card duo"><span class="mini-icon" aria-hidden="true">◐</span><h3>Hot & cold solutions</h3><p>One beverage destination or paired stations, based on the location and equipment fit.</p></article>
+    </div>
+  </section>
+  <section class="wrap section locations"><div><h2>Designed for everyday places.</h2><p>Permanent indoor placements, close to the people who need a convenient refreshment.</p></div><ul class="location-list"><li>Warehouses & distribution centers</li><li>Manufacturing facilities</li><li>Offices & workplaces</li><li>Apartment communities</li><li>Healthcare facilities</li><li>Gyms & commercial properties</li></ul></section>
+  <section class="wrap cta-section"><div><h2>Bring better breaks to your location.</h2><p>Tell us about your space and we'll discuss the right beverage setup.</p></div><a class="button light-button" href={withBase('/contact/')}>Let's talk vending</a></section>
+</Layout>

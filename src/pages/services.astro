@@ -1,0 +1,31 @@
+---
+import { withBase, absoluteUrl, pagePath } from '../lib/urls';
+import Layout from '../layouts/Layout.astro';
+const questions=[
+['What makes Siplify different from traditional vending?','Our focus is beverages rather than snacks. Our concept draws from Japanese vending culture, offering thoughtfully selected hot and cold drinks with modern, cashless equipment and permanent indoor placement.'],
+['What beverages could be available?','We plan to offer coffees, teas, chilled drinks, and distinctive options inspired by Japanese and Asian beverage culture, such as green tea, milk tea or canned coffee. The final assortment depends on sourcing, equipment and the location.'],
+['Where does Siplify operate?','We are based in Fort Lee, New Jersey and are focusing on permanent placements in Northern New Jersey, particularly Bergen and Hudson counties and the Meadowlands.'],
+['Who maintains the machines?','Siplify plans to coordinate installation, replenishment and maintenance under an agreed service arrangement. We discuss access, electricity and servicing requirements before placement.'],
+['Do you offer mobile or temporary vending?','No. Our launch offering focuses on permanent indoor setups at brick-and-mortar properties.'],
+['How do I request a machine?','Use the contact form to share the property type, town, approximate daily traffic and preferred beverage options. We will discuss placement suitability and terms.']
+];
+---
+<Layout title="Hot & Cold Beverage Vending Services | Siplify Vending NJ" description="Explore Japanese-inspired hot and cold vending machine services, distinctive beverage selections and permanent placement for commercial properties in Northern New Jersey.">
+  <section class="wrap page-intro">
+    <p class="eyebrow">Our services</p><h1>More than a<br/><span class="accent">vending machine.</span></h1><p class="lede">A thoughtfully curated beverage experience inspired by Japan's everyday vending culture, designed for your property's needs.</p>
+  </section>
+  <section class="wrap service-detail">
+    <article class="detail-card hot"><div class="detail-art"><span class="big-symbol" aria-hidden="true">☕</span></div><div class="detail-info"><h2>Hot drinks</h2><p>Make mornings and chilly days a little better. Potential selections include fresh-brewed coffee where equipment supports it, hot tea, lattes and hot chocolate.</p><p><strong>Ideal for:</strong> offices, warehouses, healthcare staff areas and residential common spaces.</p></div></article>
+    <article class="detail-card cold"><div class="detail-art"><span class="big-symbol" aria-hidden="true">❄</span></div><div class="detail-info"><h2>Cold drinks</h2><p>Beyond the usual beverage lineup, we aim to source a refreshing mix of bottled teas, iced coffees, juices, sparkling drinks and imported or Japanese-inspired beverages where available.</p><p><strong>Ideal for:</strong> gyms, workplaces, apartment buildings and high-traffic commercial spaces.</p></div></article>
+    <article class="detail-card duo"><div class="detail-art"><span class="big-symbol" aria-hidden="true">◐</span></div><div class="detail-info"><h2>Hot & cold beverage stations</h2><p>Whether through a suitable combination machine or paired equipment, offer warm and chilled refreshment in a single convenient location.</p><p><strong>Ideal for:</strong> facilities serving people throughout the day and across different shifts.</p></div></article>
+  </section>
+  <section class="band"><div class="wrap"><h2>What makes Siplify different?</h2><div class="difference-grid">
+    <article><h3>Japanese-inspired convenience</h3><p>Our approach draws on Japan's distinctive hot-and-cold vending culture, where one convenient stop serves changing tastes throughout the day. Equipment models and sourcing are confirmed during placement planning.</p></article>
+    <article><h3>A unique beverage selection</h3><p>A beverage-first approach means we can explore distinctive coffee, tea, milk tea and other refreshments, not just a standard soda lineup. Selections vary by sourcing and demand.</p></article>
+    <article><h3>Thoughtful design</h3><p>Clean, understated branding and equipment selected to suit modern indoor spaces, with straightforward payment and a focus on everyday convenience.</p></article>
+    <article><h3>Local, responsive service</h3><p>We're building our service around a concentrated Northern New Jersey route to make replenishment and maintenance practical and consistent.</p></article>
+  </div></div></section>
+  <section class="wrap section"><h2>How placement works.</h2><ol class="steps"><li><h3>Share your space</h3><p>Tell us about your location, people and daily traffic.</p></li><li><h3>Find the right machine</h3><p>Discuss beverage needs, available space, power and commercial terms.</p></li><li><h3>Coordinate service</h3><p>Agree on installation and a replenishment and maintenance plan.</p></li></ol></section>
+  <section class="wrap section faq"><h2>Frequently asked questions</h2>{questions.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
+  <section class="wrap cta-section"><div><h2>Let's find the right beverage setup.</h2><p>Serving Fort Lee and surrounding Northern New Jersey communities.</p></div><a class="button light-button" href={withBase('/contact/')}>Request a machine</a></section>
+</Layout>
